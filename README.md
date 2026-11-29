@@ -1,0 +1,47 @@
+# Trial 7100 — Protocol-dependent rotation in Lenia
+
+In this computational case study, different enlargement schedules lead the same Lenia seed to different kinds of late motion. At identical final parameters, some schedules select clockwise rotation and others select counterclockwise rotation around a nearly stationary centroid.
+
+![Trial 7100 rotating after the Field ×2 operation](field-double.gif)
+
+## Reproduce the rotation in the browser
+
+1. Open the [official Lenia JavaScript app](https://chakazul.github.io/Lenia/JavaScript/Lenia.html) and pause it.
+2. Copy the complete line from [seed.txt](seed.txt) and paste it into the app.
+3. Advance exactly 30 updates with **Once**. Click **Field → ×2**, then resume.
+4. Use a 128 × 128 or 256 × 256 board and keep automatic centering off when judging centroid motion.
+
+The operation doubles the field pattern and changes the kernel radius from 12 to 24 cells. The time resolution is 20 updates per unit time.
+
+## Results
+
+The primary grid comprises 96 schedules. Of these, 9 yielded counterclockwise rotation, 4 yielded clockwise rotation, 35 went extinct during the measurement window and 48 survived with other motion. All 18 matched larger-domain tests agreed with their primary counterparts. A bilinear interpolation control changed the rotation direction for one matched schedule. Five finer-grid ramps did not meet the sustained rotation criteria.
+
+![Late motion by enlargement onset and update interval](protocol-map.png)
+
+These results describe one seed in a specific discrete implementation. The finer-grid runs test sensitivity to both grid spacing and interpolation at the intervention. See the measured centroid spans and orientation scores in [results.csv](results.csv).
+
+## Recompute the experiments
+
+Use Git, Node.js and Python 3 with NumPy, SciPy and Matplotlib. Run the following commands from the repository root in a POSIX shell.
+
+```sh
+git clone https://github.com/Chakazul/Lenia.git upstream
+git -C upstream checkout --detach adfc542939266de7f4bb7ebb552e8499701ee107
+mkdir -p runs regenerated
+node run.js upstream seed.txt 128 30 10 runs/run-128-30-10-nearest.json nearest
+python3 analyze.py runs regenerated
+```
+
+To recompute all 134 cases, use the supplied [experiment design](design.tsv).
+
+```sh
+xargs -P 4 -n4 sh -c 'node run.js upstream seed.txt "$1" "$2" "$3" "runs/run-$1-$2-$3-$4.json" "$4"' sh < design.tsv
+python3 analyze.py runs regenerated
+```
+
+[Per-run results](results.csv) and the [primary-grid summary](summary.json) are included. The tab-separated design columns are board size, onset, updates between changes and protocol. The fine-grid protocols double the spatial sampling density as well as the radii in cells. Enlarged-domain tests retain the original grid spacing and cell-scale radii.
+
+## Upstream attribution
+
+The experiments use Bert Wang-Chak Chan’s [Lenia JavaScript implementation](https://github.com/Chakazul/Lenia/tree/adfc542939266de7f4bb7ebb552e8499701ee107). The runner obtains that software separately at the pinned commit. The original Lenia study is [Chan (2019), *Lenia: Biology of Artificial Life*](https://doi.org/10.25088/ComplexSystems.28.3.251).

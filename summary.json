@@ -1,0 +1,41 @@
+{
+  "n": 134,
+  "primary": {
+    "extinct": 35,
+    "other": 48,
+    "cw": 4,
+    "ccw": 9
+  },
+  "primary_sensitivity": [
+    {
+      "span": 3,
+      "gain": 0.015,
+      "counts": {
+        "extinct": 35,
+        "other": 48,
+        "cw": 4,
+        "ccw": 9
+      }
+    },
+    {
+      "span": 4,
+      "gain": 0.01,
+      "counts": {
+        "extinct": 35,
+        "other": 48,
+        "cw": 4,
+        "ccw": 9
+      }
+    },
+    {
+      "span": 5,
+      "gain": 0.005,
+      "counts": {
+        "extinct": 35,
+        "other": 48,
+        "cw": 4,
+        "ccw": 9
+      }
+    }
+  ]
+}
