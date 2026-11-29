@@ -8,22 +8,31 @@ The animation follows one run from its initial state through the first 30 update
 
 ## Comparison — enlargement at update 200
 
-![Trial 7100 with Field ×2 applied at update 200](field-double-200.gif)
+![Trial 7100 with Field ×2 at update 200, followed through update 50,200](field-double-200-long.gif)
 
-Starting from the same seed, this run applies Field ×2 at update 200 on the 128 × 128 board. The centroid continues to move at late times. Over the last approximately 1,000 updates of the 2,000-update follow-up, the sampled centroid spans about 9.7 cells horizontally and 12.5 vertically. The animation uses a fixed camera throughout.
+On the 128 × 128 periodic board, the same seed runs for 200 updates before **Field → ×2** (R = 12 → 24, T = 20). The follow-up runs for **50,000 updates after enlargement**, ending at update **50,200**. The [original short clip](field-double-200.gif) shows the early motion. The new animation keeps the camera fixed and labels the number of updates between displayed frames.
+
+| Updates after enlargement | Observed behavior |
+| --- | --- |
+| About 1,000–2,000 | The centroid spans about 9.7 cells horizontally and 12.5 vertically in the original short follow-up. |
+| 16,000–17,000 (total updates 16,200–17,200) | The run meets the study's near-stationary rotation criterion. 81 of 100 sampled frame pairs favor clockwise rotation. |
+| 16,500–17,500 (total updates 16,700–17,700) | All 100 sampled frame pairs favor clockwise rotation. The centroid spans about 1.1 × 1.7 cells. |
+| 49,000–50,000 (total updates 49,200–50,200) | All 100 sampled frame pairs favor clockwise rotation. The centroid spans about 1.5 × 1.2 cells. |
+
+The early motion was a long transient in this run. From 16,500 through 50,000 updates after enlargement, the centroid stayed within a region about 4.5 × 4.7 cells wide when sampled every 5 updates. The sampled later windows confirmed continued clockwise rotation. [Window-by-window measurements](field-double-200-windows.csv) use one frame every 10 updates. The rotation criterion requires at most 4 cells of centroid span per axis, a median alignment gain of at least 0.01, a median angular change of at least 2° in magnitude, and at least 80% of frame pairs favoring the same direction.
 
 ## Reproduce the rotation in the browser
 
 1. Open the [official Lenia JavaScript app](https://chakazul.github.io/Lenia/JavaScript/Lenia.html) and pause it.
 2. Copy the complete line from [seed.txt](seed.txt) and paste it into the app.
-3. Advance exactly 30 updates with **Once**. Click **Field → ×2**, then resume.
-4. Use a 128 × 128 or 256 × 256 board and keep automatic centering off when judging centroid motion.
+3. Advance exactly 30 updates with **Once** for the first animation, or 200 updates for the long follow-up. Click **Field → ×2**, then resume.
+4. Use a 128 × 128 board for the 200-update case and keep automatic centering off when judging centroid motion. The 30-update protocol was also compared on a 256 × 256 board.
 
 The operation doubles the field pattern and changes the kernel radius from 12 to 24 cells. The time resolution is 20 updates per unit time.
 
 ## Results
 
-The primary grid comprises 96 schedules. Of these, 9 yielded counterclockwise rotation, 4 yielded clockwise rotation, 35 went extinct during the measurement window and 48 survived with other motion. All 18 matched larger-domain tests agreed with their primary counterparts. A bilinear interpolation control changed the rotation direction for one matched schedule. Five finer-grid ramps did not meet the sustained rotation criteria.
+The primary grid comprises 96 schedules, classified within their original measurement windows. The separate 50,000-update follow-up of the 200-update Field ×2 run does not change those counts. Of these, 9 yielded counterclockwise rotation, 4 yielded clockwise rotation, 35 went extinct during the measurement window and 48 survived with other motion. All 18 matched larger-domain tests agreed with their primary counterparts. A bilinear interpolation control changed the rotation direction for one matched schedule. Five finer-grid ramps did not meet the sustained rotation criteria.
 
 ![Late motion by enlargement onset and update interval](protocol-map.png)
 
@@ -49,6 +58,13 @@ python3 analyze.py runs regenerated
 ```
 
 [Per-run results](results.csv) and the [primary-grid summary](summary.json) are included. The tab-separated design columns are board size, onset, updates between changes and protocol. The fine-grid protocols double the spatial sampling density as well as the radii in cells. Enlarged-domain tests retain the original grid spacing and cell-scale radii.
+
+To reproduce the separate long follow-up after enlarging at update 200:
+
+```sh
+node run-field-double-200.js upstream seed.txt runs/field-double-200-long.json
+python3 analyze-field-double-200.py runs/field-double-200-long.json > regenerated/field-double-200-windows.csv
+```
 
 ## Upstream attribution
 
