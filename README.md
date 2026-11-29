@@ -6,11 +6,17 @@ In this computational case study, different enlargement schedules lead the same 
 
 The animation follows one run from its initial state through the first 30 updates, the Field ×2 operation, and the later rotation. The camera stays fixed, and the cyan cross marks the centroid. The frame labels show the sampling interval.
 
+## Video — enlargement at update 1,000
+
+![Trial 7100 with Field ×2 at update 1,000, followed through update 51,000](field-double-1000.gif)
+
+The same seed evolves for 1,000 updates on a 128 × 128 periodic board before Field ×2 is applied (R = 12 → 24, T = 20). The animation shows one frame every 10 updates before enlargement and labels the spacing of the sampled frames afterward. The run ends 50,000 updates after enlargement, at total update 51,000. In each of the seven sampled 1,000-update windows used in the long follow-up, all 100 frame pairs favored counterclockwise rotation. In the final window the centroid spans 1.23 × 1.79 cells.
+
 ## Comparison — enlargement at update 200
 
-![Trial 7100 with Field ×2 at update 200, followed through update 50,200](field-double-200-long.gif)
+[Watch the separate run enlarged at update 200](field-double-200-long.gif).
 
-On the 128 × 128 periodic board, the same seed runs for 200 updates before **Field → ×2** (R = 12 → 24, T = 20). The follow-up runs for **50,000 updates after enlargement**, ending at update **50,200**. The [original short clip](field-double-200.gif) shows the early motion. The new animation keeps the camera fixed and labels the number of updates between displayed frames.
+On the 128 × 128 periodic board, the same seed runs for 200 updates before **Field → ×2** (R = 12 → 24, T = 20). The follow-up runs for **50,000 updates after enlargement**, ending at update **50,200**. The [original short clip](field-double-200.gif) shows the early motion. The long animation keeps the camera fixed and labels the number of updates between displayed frames.
 
 The early motion was a long transient in this run. See the [long follow-up results](#long-follow-up-at-update-200) for the measured intervals. From 16,500 through 50,000 updates after enlargement, the centroid stayed within a region about 4.5 × 4.7 cells wide when sampled every 5 updates. The sampled later windows confirmed continued clockwise rotation. [Window-by-window measurements](field-double-200-windows.csv) use one frame every 10 updates. The rotation criterion requires at most 4 cells of centroid span per axis, a median alignment gain of at least 0.01, a median angular change of at least 2° in magnitude, and at least 80% of frame pairs favoring the same direction.
 
@@ -18,7 +24,7 @@ The early motion was a long transient in this run. See the [long follow-up resul
 
 1. Open the [official Lenia JavaScript app](https://chakazul.github.io/Lenia/JavaScript/Lenia.html) and pause it.
 2. Copy the complete line from [seed.txt](seed.txt) and paste it into the app.
-3. Advance exactly 30 updates with **Once** for the first animation, or 200 updates for the long follow-up. Click **Field → ×2**, then resume.
+3. Advance exactly 30 updates with **Once** for the first animation, 200 updates for the long follow-up, or 1,000 updates for the second animation. Click **Field → ×2**, then resume.
 4. Use a 128 × 128 board for the 200-update case and keep automatic centering off when judging centroid motion. The 30-update protocol was also compared on a 256 × 256 board.
 
 The operation doubles the field pattern and changes the kernel radius from 12 to 24 cells. The time resolution is 20 updates per unit time.
