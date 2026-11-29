@@ -6,6 +6,12 @@ In this computational case study, different enlargement schedules lead the same 
 
 The animation follows one run from its initial state through the first 30 updates, the Field ×2 operation, and the later rotation. The camera stays fixed, and the cyan cross marks the centroid. The frame labels show the sampling interval.
 
+## Comparison — enlargement at update 200
+
+![Trial 7100 with Field ×2 applied at update 200](field-double-200.gif)
+
+Starting from the same seed, this run applies Field ×2 at update 200 on the 128 × 128 board. The centroid continues to move at late times. Over the last approximately 1,000 updates of the 2,000-update follow-up, the sampled centroid spans about 9.7 cells horizontally and 12.5 vertically. The animation uses a fixed camera throughout.
+
 ## Reproduce the rotation in the browser
 
 1. Open the [official Lenia JavaScript app](https://chakazul.github.io/Lenia/JavaScript/Lenia.html) and pause it.
