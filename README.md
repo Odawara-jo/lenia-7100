@@ -2,7 +2,9 @@
 
 In this computational case study, different enlargement schedules lead the same Lenia seed to different kinds of late motion. At identical final parameters, some schedules select clockwise rotation and others select counterclockwise rotation around a nearly stationary centroid.
 
-![Trial 7100 rotating after the Field ×2 operation](field-double.gif)
+![Trial 7100 before, during, and after the Field ×2 operation](field-double.gif)
+
+The animation follows one run from its initial state through the first 30 updates, the Field ×2 operation, and the later rotation. The camera stays fixed, and the cyan cross marks the centroid. The frame labels show the sampling interval.
 
 ## Reproduce the rotation in the browser
 
