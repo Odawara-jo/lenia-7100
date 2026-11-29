@@ -47,6 +47,33 @@ The original short clip showed continued movement through about 2,000 updates af
 
 Negative angles indicate clockwise rotation. See the [underlying measurements](field-double-200-windows.csv).
 
+### Before enlargement and unscaled control
+
+The two runs start from the same seed on a 128 × 128 periodic board and have identical field states through update 200, immediately before the enlargement. The control skips Field ×2 and keeps R = 12 and T = 20 through update 50,200. We used the same centroid and rotation criteria as above. All update numbers in this section are counted from the initial seed.
+
+| Before Field ×2 | Frame spacing | Centroid span X × Y (cells) | Median angle | Median alignment gain | Clockwise / counterclockwise pairs |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 0–200 | 10 | 1.25 × 1.43 | 0° | 0.0005 | 10.0% / 45.0% |
+| 0–100 | 10 | 1.25 × 1.43 | 0° | 0.0002 | 20.0% / 30.0% |
+| 100–200 | 10 | 0.37 × 0.61 | 2° | 0.0013 | 0.0% / 60.0% |
+| 0–200 | 5 | 1.27 × 1.43 | 0° | 0.0000 | 2.5% / 0.0% |
+| 0–100 | 5 | 1.27 × 1.43 | 0° | 0.0000 | 5.0% / 0.0% |
+| 100–200 | 5 | 0.39 × 0.61 | 0° | 0.0000 | 0.0% / 0.0% |
+
+None of the pre-enlargement windows met the sustained rotation criterion. The centroid stayed within about 1.3 × 1.4 cells over the first 200 updates. Over updates 100–200, 60% of the 10-update pairs favored counterclockwise alignment, with median gain 0.0013. The 5-update pairs in that interval all favored zero rotation.
+
+| Total updates | Unscaled centroid span X × Y (cells) | Unscaled clockwise / counterclockwise pairs | Enlarged clockwise pairs |
+| --- | ---: | ---: | ---: |
+| 15,700–16,700 | 4.49 × 10.47 | 23% / 30% | 38% |
+| 16,200–17,200 | 7.09 × 5.53 | 30% / 23% | 81% |
+| 16,700–17,700 | 7.12 × 3.89 | 22% / 28% | 100% |
+| 17,200–18,200 | 7.41 × 3.48 | 17% / 28% | 100% |
+| 32,200–33,200 | 4.86 × 5.08 | 28% / 19% | 100% |
+| 44,200–45,200 | 5.44 × 13.58 | 36% / 20% | 100% |
+| 49,200–50,200 | 8.92 × 5.24 | 24% / 26% | 100% |
+
+The unscaled control met the sustained rotation criterion in zero of the seven matched windows. Its median angle was 0° in every sampled window. These results cover the measured intervals and allow for brief changes in orientation. See the [control measurements](field-double-control-windows.csv).
+
 ## Recompute the experiments
 
 Use Git, Node.js and Python 3 with NumPy, SciPy and Matplotlib. Run the following commands from the repository root in a POSIX shell.
@@ -73,6 +100,13 @@ To reproduce the separate long follow-up after enlarging at update 200:
 ```sh
 node run-field-double-200.js upstream seed.txt runs/field-double-200-long.json
 python3 analyze-field-double-200.py runs/field-double-200-long.json > regenerated/field-double-200-windows.csv
+```
+
+To reproduce the unscaled control and the pre-enlargement measurements:
+
+```sh
+node run-field-double-200.js upstream seed.txt runs/field-double-control.json control
+python3 analyze-field-double-control.py runs/field-double-control.json > regenerated/field-double-control-windows.csv
 ```
 
 ## Upstream attribution

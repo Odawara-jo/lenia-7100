@@ -1,12 +1,12 @@
 const fs = require('node:fs');
 const path = require('node:path');
-const [upstream, seedFile, destination] = process.argv.slice(2);
-if (!destination) throw new Error('Usage: node run-field-double-200.js upstream seed.txt output.json');
+const [upstream, seedFile, destination, mode] = process.argv.slice(2);
+if (!destination) throw new Error('Usage: node run-field-double-200.js upstream seed.txt output.json [control]');
 const root = path.join(upstream, 'JavaScript') + path.sep;
 const html = fs.readFileSync(root+'Lenia.html','utf8');
 const source = [...html.matchAll(/<script>([\s\S]*?)<\/script>/gi)].slice(1).map(m=>m[1]).join('\n');
 const gif = fs.readFileSync(root+'libs/jsgif/GIFEncoder.js','utf8');
-const verify = new Function('rule','size','steps','changeStep',gif+'\n'+source+`
+const verify = new Function('rule','size','steps','changeStep','control',gif+'\n'+source+`
 F_SIZE = size;
 field = InitArray();
 fieldOld = InitArray();
@@ -39,7 +39,7 @@ for(let i=1;i<=changeStep;i++){
     NextGen();
     capture('before',i,1,i===changeStep?650:95);
 }
-TransformField(0,0,2,0,0);
+if (!control) TransformField(0,0,2,0,0);
 capture('event',changeStep,0,1150);
 for(let i=1;i<=steps;i++){
     NextGen();
@@ -55,5 +55,5 @@ return {size,frames,parsed};
 `);
 
 const rule = fs.readFileSync(seedFile, 'utf8').trim();
-const result = verify(rule, 128, 50000, 200);
+const result = verify(rule, 128, 50000, 200, mode === "control");
 fs.writeFileSync(destination, JSON.stringify(result));
