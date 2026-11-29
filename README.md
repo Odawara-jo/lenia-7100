@@ -12,14 +12,7 @@ The animation follows one run from its initial state through the first 30 update
 
 On the 128 × 128 periodic board, the same seed runs for 200 updates before **Field → ×2** (R = 12 → 24, T = 20). The follow-up runs for **50,000 updates after enlargement**, ending at update **50,200**. The [original short clip](field-double-200.gif) shows the early motion. The new animation keeps the camera fixed and labels the number of updates between displayed frames.
 
-| Updates after enlargement | Observed behavior |
-| --- | --- |
-| About 1,000–2,000 | The centroid spans about 9.7 cells horizontally and 12.5 vertically in the original short follow-up. |
-| 16,000–17,000 (total updates 16,200–17,200) | The run meets the study's near-stationary rotation criterion. 81 of 100 sampled frame pairs favor clockwise rotation. |
-| 16,500–17,500 (total updates 16,700–17,700) | All 100 sampled frame pairs favor clockwise rotation. The centroid spans about 1.1 × 1.7 cells. |
-| 49,000–50,000 (total updates 49,200–50,200) | All 100 sampled frame pairs favor clockwise rotation. The centroid spans about 1.5 × 1.2 cells. |
-
-The early motion was a long transient in this run. From 16,500 through 50,000 updates after enlargement, the centroid stayed within a region about 4.5 × 4.7 cells wide when sampled every 5 updates. The sampled later windows confirmed continued clockwise rotation. [Window-by-window measurements](field-double-200-windows.csv) use one frame every 10 updates. The rotation criterion requires at most 4 cells of centroid span per axis, a median alignment gain of at least 0.01, a median angular change of at least 2° in magnitude, and at least 80% of frame pairs favoring the same direction.
+The early motion was a long transient in this run. See the [long follow-up results](#long-follow-up-at-update-200) for the measured intervals. From 16,500 through 50,000 updates after enlargement, the centroid stayed within a region about 4.5 × 4.7 cells wide when sampled every 5 updates. The sampled later windows confirmed continued clockwise rotation. [Window-by-window measurements](field-double-200-windows.csv) use one frame every 10 updates. The rotation criterion requires at most 4 cells of centroid span per axis, a median alignment gain of at least 0.01, a median angular change of at least 2° in magnitude, and at least 80% of frame pairs favoring the same direction.
 
 ## Reproduce the rotation in the browser
 
@@ -37,6 +30,22 @@ The primary grid comprises 96 schedules, classified within their original measur
 ![Late motion by enlargement onset and update interval](protocol-map.png)
 
 These results describe one seed in a specific discrete implementation. The finer-grid runs test sensitivity to both grid spacing and interpolation at the intervention. See the measured centroid spans and orientation scores in [results.csv](results.csv).
+
+### Long follow-up at update 200
+
+The original short clip showed continued movement through about 2,000 updates after enlargement. The table summarizes the sampled 1,000-update windows from the 50,000-update follow-up on the 128 × 128 board. Each row compares 100 pairs of frames taken 10 updates apart. Add 200 to the endpoints to obtain the total update numbers.
+
+| Updates after enlargement | Centroid span X × Y (cells) | Median angle per pair | Median alignment gain | Clockwise pairs | Outcome |
+| --- | ---: | ---: | ---: | ---: | --- |
+| 15,500–16,500 | 8.83 × 17.64 | 0° | 0.0042 | 38% | Other motion |
+| 16,000–17,000 | 1.93 × 3.73 | -4° | 0.0239 | 81% | Near-stationary clockwise rotation |
+| 16,500–17,500 | 1.11 × 1.72 | -4° | 0.0271 | 100% | Near-stationary clockwise rotation |
+| 17,000–18,000 | 1.26 × 0.90 | -4° | 0.0268 | 100% | Near-stationary clockwise rotation |
+| 32,000–33,000 | 0.87 × 1.02 | -4° | 0.0255 | 100% | Near-stationary clockwise rotation |
+| 44,000–45,000 | 1.08 × 0.79 | -4° | 0.0259 | 100% | Near-stationary clockwise rotation |
+| 49,000–50,000 | 1.50 × 1.23 | -4° | 0.0245 | 100% | Near-stationary clockwise rotation |
+
+Negative angles indicate clockwise rotation. See the [underlying measurements](field-double-200-windows.csv).
 
 ## Recompute the experiments
 
